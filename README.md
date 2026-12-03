@@ -4,7 +4,7 @@
 
 A ready-made setup that turns Claude into your personal training coach for strength, endurance sports (cycling, running, swimming, rowing, triathlon) or any mix. It reads your training data, plans your sessions, and logs what you did. A training dashboard is available as an optional extra.
 
-You don't need to copy files or edit anything. Paste this repository's link into Claude and Claude sets everything up with you.
+You don't need to copy files or edit anything. Install the Claude desktop app and the kit's extension, paste this repository's link into a Claude Project, and Claude sets everything up with you. **Start with [`GETTING-STARTED.md`](GETTING-STARTED.md).**
 
 > **Already using this kit?** The newest version needs the coach data extension (Claude desktop app on Mac or Windows). You can stay on the old kit, but first update to its last version, 2026-11-12.2, from the [`kit-legacy` branch](https://github.com/mhingerl/ai-coach-kit/tree/kit-legacy). Ask your coach to check for a new kit version: it reads the notice at the top of [`CHANGELOG.md`](CHANGELOG.md) and asks you which way to go.
 
@@ -26,19 +26,26 @@ You don't need to copy files or edit anything. Paste this repository's link into
 
 ## How to start
 
-1. Open the Claude desktop app on a Mac or Windows computer. The kit's extension runs there.
-2. Create a new **Project** (for example "Coach") and start a chat in it.
-3. Paste this message, with this repository's address at the end (the address alone also works):
+**New here? Follow [`GETTING-STARTED.md`](GETTING-STARTED.md).** It walks you through every step with the exact buttons to click: the Claude desktop app, intervals.icu and which services to connect, the Garmin key, installing the extension, and your first chat.
+
+The short version:
+
+1. **Install the Claude desktop app** on a Mac or Windows computer ([claude.ai/download](https://claude.ai/download)). The browser and phone versions of Claude can't run the kit's extension.
+2. **Set up a data source.** intervals.icu is recommended, linked to your device's own service (Garmin Connect, Wahoo, COROS, Polar, Suunto), with **Upload planned workouts** on. If you've connected Strava, switch off **Update Strava name and description**. A Garmin key or your own FIT files also work.
+3. **Install the coach data extension** (`coach-data.mcpb`). It isn't in Anthropic's extension directory, so you install it from your computer: Settings → Desktop app → Extensions (Manage) → Advanced settings → Install Extension…, enter your keys, then quit Claude completely and reopen it.
+4. **Create a Project** (for example "Coach"), start a chat in it and paste:
 
    > Set me up as my coach with this kit: https://github.com/mhingerl/ai-coach-kit
 
-4. Answer Claude's questions. Setup takes about 30–45 minutes, and you can stop and continue later.
+5. Answer Claude's questions. Setup takes about 30–45 minutes, and you can stop and continue later.
+
+### Why the extension matters
+
+The coach data extension is what connects Claude to your training. Without it Claude sees no data and can't write to your calendar, so the coaching falls back to whatever you type in. With it, the coach reads your activities, recovery and fitness in one small summary, puts workouts on your calendar after you OK a preview, keeps your thresholds current and keeps a copy of your data on your computer. It runs inside the desktop app on your computer. That's why setup and daily check-ins happen there, and phone chats only see a snapshot.
 
 **You'll need:**
-- The Claude desktop app on a Mac or Windows computer (the kit's extension runs there; web and phone chats can only read a snapshot).
-- A free account at [intervals.icu](https://intervals.icu) linked to your watch or bike computer (Garmin, Wahoo, COROS, Polar, Suunto and others). Recommended: it is where the coach writes your planned sessions, so without it you get sessions in the chat instead of on a calendar. One source is enough to start (see below); Claude helps you create the account if you want it. Strava alone does not work: Strava's rules stop intervals.icu from passing Strava data on to Claude, so link your device's own service instead.
-- A Garmin device is optional (it adds recovery data and some watch apps), and a Garmin key alone is enough to start with (the coach then reads your data but cannot write to a calendar). Your own `.fit` files in a folder work too. More sources are better. If you have a Garmin, add a Garmin key to the extension: it is the only lasting route, because Garmin's terms may stop intervals.icu from passing Garmin data on to Claude.
-- A Claude account with Projects. Setup and the weekly review use a fair amount of usage, so a paid plan is the comfortable choice. On a Team or Enterprise plan your organisation must allow desktop extensions.
+- The Claude desktop app on a Mac or Windows computer, and a Claude account with Projects. Setup and the weekly review use a fair amount of usage, so a paid plan is the comfortable choice. On a Team or Enterprise plan your organisation must allow desktop extensions.
+- At least one data source: a free [intervals.icu](https://intervals.icu) account linked to your watch or bike computer (recommended: it's where the coach writes your planned sessions), a Garmin key, or your own `.fit` files. Strava alone doesn't work: Strava's rules stop intervals.icu from passing Strava data on to Claude. If you have a Garmin, add a Garmin key too: Garmin's terms may stop intervals.icu from passing Garmin data on to Claude, so the key is the only lasting route.
 
 **Never paste passwords or API keys into the chat.** Claude tells you where each one goes.
 
@@ -46,6 +53,7 @@ You don't need to copy files or edit anything. Paste this repository's link into
 
 | File | What it is |
 |---|---|
+| [`GETTING-STARTED.md`](GETTING-STARTED.md) | Step-by-step onboarding: desktop app, intervals.icu, Garmin key, extension, first chat |
 | [`SETUP-FOR-CLAUDE.md`](SETUP-FOR-CLAUDE.md) | How Claude loads the kit when you paste the link |
 | [`kit/ai-coach-setup-prompt.md`](kit/ai-coach-setup-prompt.md) | The coaching and setup instructions |
 | [`kit/coach-kit-exercise-and-workout-library.md`](kit/coach-kit-exercise-and-workout-library.md) | Exercise and workout catalogue (strength, cycling, running) |

@@ -2,6 +2,17 @@
 
 The newest kit version is also in the one-line [`VERSION`](VERSION) file. Entries from 2026-11-05 on start with a *Touches:* line (what the change affects) and an *If you already use the kit:* line.
 
+## 2026-12-03.1
+
+*Touches:* onboarding only: new `GETTING-STARTED.md`, README ("How to start", new "Why the extension matters"), `extension/INSTALL.md` (install steps), and in the setup prompt the "For you" part, Step 0 and 2.2 item 2. Sections 3, 4 and 5 are unchanged, so `claude/coaching-principles.md` and the check-in skill card stay as they are.
+*If you already use the kit (ask your coach "update me to kit 2026-12-03.1"; it should follow this step and ask before changing anything):*
+1. Only if you connected Strava to intervals.icu: switch off **Update Strava name and description** (intervals.icu → Settings → Connections → Strava), so the coach's debriefs and notes in your activity descriptions don't get copied to Strava. Nothing else to change.
+
+- Added: `GETTING-STARTED.md`, a step-by-step guide: Claude desktop app, intervals.icu (account, which services to connect and which toggles to switch on, Strava), API key and athlete ID, Garmin key, installing the extension through the advanced settings, a full restart, the first chat, and a troubleshooting table.
+- Changed: the README and the setup prompt now say clearly that the desktop app is needed and why the extension matters (no data and no calendar without it).
+- Changed: install steps use the current settings path (Settings → Desktop app → Extensions → Advanced settings → Extension Developer → Install Extension…), explain why this route is needed (community extension, not in Anthropic's directory) and how to quit the app completely on Mac and Windows.
+- Added: during setup the coach checks the intervals.icu connection toggles (Download activities, Download wellness data, Upload planned workouts) and the Strava description setting.
+
 ## 2026-11-17.1
 
 *Touches:* setup prompt section 3 ("Food logging": new "Daily totals in the wellness row" paragraph, so `claude/coaching-principles.md` changes), the version footers of the setup prompt and the check-in skill template, `extension/INSTALL.md` (complete tool table, update link), README (RouteCoach status) and one formatting fix in this changelog. The extension file in the releases is now 0.13.2 (adds `coach_checkin` and `coach_log_append`, morning feel in the digest, a 21:00 late-session cut-off).
