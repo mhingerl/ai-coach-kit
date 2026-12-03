@@ -280,4 +280,4 @@ When <ATHLETE> reports a completed session (inside a check-in or not):
 
 ---
 
-Kit version: 2026-11-17.1.
+Kit version: 2026-12-03.1.

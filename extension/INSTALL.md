@@ -8,15 +8,19 @@ It runs only in the Claude desktop app (Mac or Windows), not on the phone or the
 
 ## Install
 
+New to the kit? [`GETTING-STARTED.md`](../GETTING-STARTED.md) covers everything before this (desktop app, intervals.icu, Garmin key) with the same steps.
+
 1. Download [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb).
-2. In the Claude desktop app open **Settings → Extensions → Advanced settings → Install Extension…** and choose the file. (Dragging it onto the Claude window also works.)
-3. Fill in the settings screen:
+2. In the Claude desktop app open **Settings → Desktop app → Extensions (Manage)**; in older app versions **Settings → Extensions**.
+3. This extension isn't in Anthropic's extension directory, so install it from your computer: **Advanced settings → Extension Developer → Install Extension…** and choose the file. (Dragging it onto the Settings window also works.) Claude may warn that it hasn't been reviewed by Anthropic; click **Install**.
+4. Fill in the settings screen:
    - **intervals.icu API key** and **athlete ID** (recommended; leave both empty if you use only Garmin or FIT files; one source of the three is enough) (intervals.icu → Settings → Developer Settings; the ID looks like `i12345`). Claude Desktop keeps the key in the system keychain. Never paste it into a chat.
    - **Garmin API key** (optional): from Garmin Connect on the web, Settings → Personal API.
-   - **Write mode** (leave it as it is unless you want less): `full` (default) lets the coach create and update planned workouts and notes, pair activities, set carbs, update thresholds and delete single future events it created; `safe` is the same without deleting; `off` makes it read-only. You can change it any time in Settings → Extensions → this extension; restart the app afterwards.
+   - **Write mode** (leave it as it is unless you want less): `full` (default) lets the coach create and update planned workouts and notes, pair activities, set carbs, update thresholds and delete single future events it created; `safe` is the same without deleting; `off` makes it read-only. You can change it any time in the extension's settings; restart the app afterwards.
    - **Time zone**, for example `Europe/Vienna`.
    - **Data folder** (optional): pick an empty folder on your computer. The extension keeps your kit's data CSV files there and writes only inside it.
-4. Quit the Claude app completely and reopen it. Then ask your coach: "check the coach data extension" (it runs `coach_status`).
+5. Save, and check that the extension is switched on.
+6. **Quit the Claude app completely and reopen it.** Closing the window isn't enough: on a Mac use Claude menu → Quit Claude (`⌘ Q`); on Windows right-click the Claude icon in the system tray → Quit. Then ask your coach: "check the coach data extension" (it runs `coach_status`).
 
 Check the file first if you like: on a Mac, `shasum -a 256 ~/Downloads/coach-data.mcpb` must print the SHA-256 above.
 
@@ -43,7 +47,7 @@ Your keys stay in the system keychain and the extension talks only to intervals.
 
 ## If you used icuvisor or the Garmin extension before
 
-After the new extension works (ask your coach to run `coach_status` and `coach_digest`), you can remove icuvisor and the Garmin extension in Settings → Extensions. Keep both until you have seen one full check-in work.
+After the new extension works (ask your coach to run `coach_status` and `coach_digest`), you can remove icuvisor and the Garmin extension in the Extensions settings. Keep both until you have seen one full check-in work.
 
 ## Phone and web chats
 
