@@ -2,7 +2,7 @@
 
 A Claude Desktop extension that is the kit's connection to your training data: one compact digest instead of many separate calls, intervals.icu and Garmin merged, calendar changes with safety limits, and your kit data files kept up to date on your own computer. From kit 2026-11-12.3 it is required: it replaces the separate intervals.icu connector (icuvisor) and the Garmin extension. The old kit version keeps working with those, but receives no updates.
 
-**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.13.2 · **SHA-256:** `660e7447d7df15cc26b8e253353e56ba0db2efc028c2a48f264afe8ddb61de65`
+**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.14.0 · **SHA-256:** `8f5f76ebb1159b56b2154790ae7de01ac5ee0d426894cd68610bcde669df757b`
 
 It runs only in the Claude desktop app (Mac or Windows), not on the phone or the web. For phone and web chats the extension writes a small snapshot your coach saves into your Project (see below).
 
@@ -17,7 +17,9 @@ New to the kit? [`GETTING-STARTED.md`](../GETTING-STARTED.md) covers everything 
    - **intervals.icu API key** and **athlete ID** (recommended; leave both empty if you use only Garmin or FIT files; one source of the three is enough) (intervals.icu → Settings → Developer Settings; the ID looks like `i12345`). Claude Desktop keeps the key in the system keychain. Never paste it into a chat.
    - **Garmin API key** (optional): from Garmin Connect on the web, Settings → Personal API.
    - **Write mode** (leave it as it is unless you want less): `full` (default) lets the coach create and update planned workouts and notes, pair activities, set carbs, update thresholds and delete single future events it created; `safe` is the same without deleting; `off` makes it read-only. You can change it any time in the extension's settings; restart the app afterwards.
-   - **Time zone**, for example `Europe/Vienna`.
+   - **Time zone**, for example `Europe/Vienna`. There is no default.
+   - **Weather location** (optional), for example a city name. There is no default place; without one the check-in skips the weather and says so.
+   - **Late-session cut-off** (optional): `HH:MM` or `off`. Left empty, it is 3 h before your usual sleep start (from your sleep data), else 20:00.
    - **Data folder** (optional): pick an empty folder on your computer. The extension keeps your kit's data CSV files there and writes only inside it.
 5. Save, and check that the extension is switched on.
 6. **Quit the Claude app completely and reopen it.** Closing the window isn't enough: on a Mac use Claude menu → Quit Claude (`⌘ Q`); on Windows right-click the Claude icon in the system tray → Quit. Then ask your coach: "check the coach data extension" (it runs `coach_status`).
@@ -34,6 +36,7 @@ Check the file first if you like: on a Mac, `shasum -a 256 ~/Downloads/coach-dat
 | `coach_event_save`, `coach_event_delete` | Create or update one planned workout or note (dry run first); delete one future event the coach created (Write mode `full`, the default) |
 | `coach_link`, `coach_activity_update`, `coach_thresholds_update` | Pair an activity with its planned event; carbs taken; update FTP or threshold values (never zones) |
 | `coach_sync` | Brings `wellness`, `fitness`, `activities` and `sleep_timing` CSV files in your data folder up to date (dry run first; never deletes) |
+| `coach_log_append` | Append a row to any log CSV in your data folder by name (the synced files are refused) |
 | `coach_snapshot` | A 3 KB summary of those files for phone and web chats |
 | `coach_status`, `coach_selftest` | What is connected and whether the data looks right |
 | `coach_wellness_update`, `coach_weighins` | Write any wellness field of a day (weight, mood, food totals, comments; overwrite protection, read-back); read Scale Linker weigh-ins |

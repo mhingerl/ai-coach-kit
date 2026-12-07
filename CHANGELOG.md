@@ -2,6 +2,18 @@
 
 The newest kit version is also in the one-line [`VERSION`](VERSION) file. Entries from 2026-11-05 on start with a *Touches:* line (what the change affects) and an *If you already use the kit:* line.
 
+## 2026-12-07.1
+
+*Touches:* the coach data extension (new release 0.14.0) and `extension/INSTALL.md` (settings list, tool table, version and SHA-256). The kit's own files are unchanged apart from the version labels, so `claude/coaching-principles.md` and the check-in skill card stay as they are.
+*If you already use the kit (ask your coach "update me to kit 2026-12-07.1"; it should follow these steps and ask before changing anything):*
+1. Install extension 0.14.0 from the [releases page](https://github.com/mhingerl/ai-coach-kit/releases/latest) the same way as before; your settings stay.
+2. In the extension's settings set **Weather location** and, if you know yours, **Late-session cut-off**, then quit the Claude app completely and reopen it.
+
+- Changed: the extension's late-session cut-off now follows the kit's rule (about 3 h before your usual sleep start, from your sleep data) instead of a fixed 21:00. Empty means that rule, falling back to 20:00; you can also set `HH:MM` or `off`.
+- Changed: per-athlete settings instead of fixed defaults: **Weather location** has no default place (without one the check-in skips the weather and says so), and there is no default time zone.
+- Changed: `coach_log_append` works with any log CSV in your data folder (the six synced files are refused).
+- Fixed: `strength_rules.json` was never read, so required-exercise rules and aliases were skipped. It is read now.
+
 ## 2026-12-03.1
 
 *Touches:* onboarding only: new `GETTING-STARTED.md`, README ("How to start", new "Why the extension matters"), `extension/INSTALL.md` (install steps), and in the setup prompt the "For you" part, Step 0 and 2.2 item 2. Sections 3, 4 and 5 are unchanged, so `claude/coaching-principles.md` and the check-in skill card stay as they are.
