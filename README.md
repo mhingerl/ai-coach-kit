@@ -70,6 +70,14 @@ The five files in `kit/` are the kit. The RouteCoach document and `kit/routecoac
 
 **Prefer to do it by hand?** Add the five files in `kit/` to your Project's knowledge and write "Start" in a chat.
 
+## Claude Desktop extension (optional)
+
+The coach data extension is also available on its own, for anyone who wants Claude to work with their [intervals.icu](https://intervals.icu) data without the rest of the kit: compact check-ins, calendar event writes, strength workouts for the Strength Coach watch app, and a strength rules check.
+
+Download the latest `.mcpb` from the [releases page](https://github.com/mhingerl/ai-coach-kit/releases/latest), open it in Claude Desktop (double-click it, or Settings → Extensions → Advanced settings → Install Extension…), and enter your intervals.icu API key and athlete ID. It needs Claude Desktop and works without Garmin.
+
+If you use the kit's setup, the extension is the recommended way to give Claude your data whenever Claude Desktop is available.
+
 ## Good to know
 
 - Claude is not a doctor, physiotherapist or dietitian. For pain, injury or health questions it will say so and refer you on.
