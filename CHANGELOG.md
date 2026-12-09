@@ -2,6 +2,18 @@
 
 The newest kit version is also in the one-line [`VERSION`](VERSION) file. Entries from 2026-11-05 on start with a *Touches:* line (what the change affects) and an *If you already use the kit:* line.
 
+## 2026-12-09.2
+
+*Touches:* the coach data extension (new release 0.16.0), `extension/INSTALL.md` (tool table rewritten to the current tools, version and SHA-256) and two lines of the check-in skill card (`kit/coach-kit-checkin-skill.md`: carbs updates are now a dry run first; the library tool is `coach_library`). `claude/coaching-principles.md` is unchanged.
+*If you already use the kit (ask your coach "update me to kit 2026-12-09.2"; it should follow these steps and ask before changing anything):*
+1. Install extension 0.16.0 from the [releases page](https://github.com/mhingerl/ai-coach-kit/releases/latest) the same way as before; your settings stay. Quit the Claude app completely and reopen it, then ask your coach to run `coach_selftest`.
+2. Update your check-in skill card: the line about `coach_activity_update` (carbs are written after a dry run, with `dry_run: false`) and the line about library templates (`coach_library`).
+
+- Changed: `coach_activity_update` is a dry run by default, like every other write, and can now also change feel, RPE, name, tags, type, gear and strength sets.
+- Changed: the review in `coach_analyze` splits planned sessions into done, missed and upcoming, and compliance counts only sessions that were due. The projection estimates the load of planned sessions that have none (often strength) from your own sessions and marks days after your last planned session as "unplanned, assumes zero load". Fatigue markers ignore implausible values and spikes, use decoupling only from steady rides, and give a submax fatigue test verdict. Zone time is reported per sport, with power and heart-rate zones kept apart.
+- Changed: `coach_power_curve` gives the date and session of each best; correlations can return the paired values; the check-in shows the weather for every planned day ahead.
+- Added: calendar entries for weekly targets, training phases, sick, injured and holiday, and a batch mode with one preview (`coach_event_save`); `coach_library` (workout library and plans), `coach_activity_add` (comment, manual session, mark done), `coach_activities_bulk` (gear, duplicate removal), `coach_settings` (zones, how much each activity type counts, custom items).
+
 ## 2026-12-09.1
 
 *Touches:* the coach data extension (new release 0.15.0) and `extension/INSTALL.md` (tool table, version and SHA-256). The kit's own files are unchanged apart from the version labels, so `claude/coaching-principles.md` and the check-in skill card stay as they are.

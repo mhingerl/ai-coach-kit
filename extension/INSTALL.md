@@ -2,7 +2,7 @@
 
 A Claude Desktop extension that is the kit's connection to your training data: one compact digest instead of many separate calls, intervals.icu and Garmin merged, calendar changes with safety limits, and your kit data files kept up to date on your own computer. From kit 2026-11-12.3 it is required: it replaces the separate intervals.icu connector (icuvisor) and the Garmin extension. The old kit version keeps working with those, but receives no updates.
 
-**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.15.0 · **SHA-256:** `383e79bcd1f3d16ee6d1aef1bb1ba8255822bba4ca5cdef4aa613a3358716695`
+**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.16.0 · **SHA-256:** `dc626cd79f3a79d71059f33ce081a245773627c49635d48ba382bdc6b9b4c28e`
 
 It runs only in the Claude desktop app (Mac or Windows), not on the phone or the web. For phone and web chats the extension writes a small snapshot your coach saves into your Project (see below).
 
@@ -30,25 +30,25 @@ Check the file first if you like: on a Mac, `shasum -a 256 ~/Downloads/coach-dat
 
 | Tool | What you get |
 |---|---|
-| `coach_digest` | Last days of activities, recovery, baselines, fitness and planned sessions in one small answer |
+| `coach_checkin`, `coach_digest` | The daily check-in in one call (digest, pairing, Watch logs, weather for each planned day ahead); the digest alone |
 | `coach_thresholds`, `coach_activity` | FTP and other thresholds; one activity in detail |
-| `coach_events` | Calendar events and notes with their full text |
-| `coach_event_save`, `coach_event_delete` | Create or update one planned workout or note (dry run first); delete one future event the coach created (Write mode `full`, the default) |
-| `coach_link`, `coach_activity_update`, `coach_thresholds_update` | Pair an activity with its planned event; carbs taken; update FTP or threshold values (never zones) |
-| `coach_sync` | Brings `wellness`, `fitness`, `activities` and `sleep_timing` CSV files in your data folder up to date (dry run first; never deletes) |
-| `coach_log_append` | Append a row to any log CSV in your data folder by name (the synced files are refused) |
-| `coach_analyze` | Fixed-rule analyses: trends, baselines, correlations, zone time, load balance, plan compliance; a week, month or year review against the period before (months also against last year); a fitness and form projection from your planned workouts with race-day form; FTP setting against eFTP; fatigue markers (submax fatigue tests, HR recovery, Z2 efficiency, decoupling) |
-| `coach_coaching_file` | Your coaching rules as notes in the intervals.icu library folder "Coaching file", the same folder the official Intervals.icu connector reads, so the rules apply in every assistant on your account (dry run first) |
-| `coach_snapshot` | A 3 KB summary of those files for phone and web chats |
+| `coach_events` | Calendar entries with their full text |
+| `coach_event_save`, `coach_event_delete` | Create or update workouts, notes, races, weekly targets, training phases, sick, injured and holiday entries, one at a time or several in one batch (dry run first, with the parsed workout steps); delete one future entry the coach created (Write mode `full`, the default) |
+| `coach_link`, `coach_activity_update`, `coach_activity_add` | Pair an activity with its planned event; change a completed activity (carbs, notes, feel, RPE, name, tags, type, gear, strength sets; dry run first); add a comment, log a manual session, or mark a planned workout done |
+| `coach_activities_bulk` | Assign a bike or shoes to several activities; remove duplicate recordings, always keeping one (Write mode `full`, dry run first) |
+| `coach_thresholds_update`, `coach_settings` | Update FTP or threshold values; read sports, zones, gear, load settings and custom items; change zones or how much an activity type counts toward fitness and fatigue (Write mode `full`, dry run first) |
+| `coach_library` | The intervals.icu workout library: list, preview workout text, save or move a workout, rename a folder, delete one item (never a folder), create a multi-week plan, apply a plan from a Monday |
+| `coach_coaching_file` | Your coaching rules as notes in the intervals.icu library folder "Coaching file", the same folder the official Intervals.icu connector reads (dry run first) |
+| `coach_analyze` | Fixed-rule analyses: trends, baselines, correlations, zone time per sport, load balance, plan compliance; a week, month or year review (done, missed, upcoming); a fitness and form projection from your planned workouts with race-day form; FTP setting against eFTP; fatigue markers with a submax fatigue test verdict |
+| `coach_sync`, `coach_snapshot`, `coach_log_append` | Data files in your data folder (dry run first; never deletes); a 3 KB summary for phone and web chats; append a row to one of your log CSVs |
 | `coach_status`, `coach_selftest` | What is connected and whether the data looks right |
-| `coach_wellness_update`, `coach_weighins` | Write any wellness field of a day (weight, mood, food totals, comments; overwrite protection, read-back); read Scale Linker weigh-ins |
+| `coach_wellness_update`, `coach_weighins` | Write any wellness field of a day (overwrite protection, read-back); read Scale Linker weigh-ins |
 | `coach_strength_save`, `coach_watch_log` | Write a strength session in the Strength Coach watch app's format; compare the plan with the Watch log |
-| `coach_streams`, `coach_best_efforts`, `coach_power_curve` | Second-by-second data of an activity; best efforts; power curve for threshold checks |
-| `coach_season`, `coach_season_propose`, `coach_season_apply` | Season view; a deterministic season plan (phases, weekly load); write it to the calendar as notes |
-| `coach_library`, `coach_workout_save`, `coach_workout_delete`, `coach_plan_apply` | The intervals.icu workout library and library plans |
-| `coach_icu_get` | Read-only access to other intervals.icu data (allowlisted paths, your own data only) |
+| `coach_streams`, `coach_best_efforts`, `coach_power_curve` | Second-by-second data of an activity; best efforts; power curve with the date and session of each best |
+| `coach_season`, `coach_season_propose` | Season view; a deterministic season plan (phases, weekly load) |
+| `coach_api_read`, `coach_api_write` | Any other intervals.icu (and Garmin) endpoint, your own data only; writes as a dry run first |
 
-Your keys stay in the system keychain and the extension talks only to intervals.icu and, if you added a key, Garmin. It can change your calendar only in the ways listed above, and only events it created can be edited or deleted.
+Your keys stay in the system keychain and the extension talks only to intervals.icu and, if you added a key, Garmin. Every change is shown as a dry run first. Only calendar events and library items it created can be edited or deleted unless you ask for a specific one; activities are deleted only as duplicate copies, always keeping one.
 
 ## If you used icuvisor or the Garmin extension before
 
