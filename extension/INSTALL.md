@@ -2,7 +2,7 @@
 
 A Claude Desktop extension that is the kit's connection to your training data: one compact digest instead of many separate calls, intervals.icu and Garmin merged, calendar changes with safety limits, and your kit data files kept up to date on your own computer. From kit 2026-11-12.3 it is required: it replaces the separate intervals.icu connector (icuvisor) and the Garmin extension. The old kit version keeps working with those, but receives no updates.
 
-**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.14.0 · **SHA-256:** `8f5f76ebb1159b56b2154790ae7de01ac5ee0d426894cd68610bcde669df757b`
+**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.15.0 · **SHA-256:** `383e79bcd1f3d16ee6d1aef1bb1ba8255822bba4ca5cdef4aa613a3358716695`
 
 It runs only in the Claude desktop app (Mac or Windows), not on the phone or the web. For phone and web chats the extension writes a small snapshot your coach saves into your Project (see below).
 
@@ -37,6 +37,8 @@ Check the file first if you like: on a Mac, `shasum -a 256 ~/Downloads/coach-dat
 | `coach_link`, `coach_activity_update`, `coach_thresholds_update` | Pair an activity with its planned event; carbs taken; update FTP or threshold values (never zones) |
 | `coach_sync` | Brings `wellness`, `fitness`, `activities` and `sleep_timing` CSV files in your data folder up to date (dry run first; never deletes) |
 | `coach_log_append` | Append a row to any log CSV in your data folder by name (the synced files are refused) |
+| `coach_analyze` | Fixed-rule analyses: trends, baselines, correlations, zone time, load balance, plan compliance; a week, month or year review against the period before (months also against last year); a fitness and form projection from your planned workouts with race-day form; FTP setting against eFTP; fatigue markers (submax fatigue tests, HR recovery, Z2 efficiency, decoupling) |
+| `coach_coaching_file` | Your coaching rules as notes in the intervals.icu library folder "Coaching file", the same folder the official Intervals.icu connector reads, so the rules apply in every assistant on your account (dry run first) |
 | `coach_snapshot` | A 3 KB summary of those files for phone and web chats |
 | `coach_status`, `coach_selftest` | What is connected and whether the data looks right |
 | `coach_wellness_update`, `coach_weighins` | Write any wellness field of a day (weight, mood, food totals, comments; overwrite protection, read-back); read Scale Linker weigh-ins |

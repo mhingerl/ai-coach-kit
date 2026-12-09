@@ -2,6 +2,15 @@
 
 The newest kit version is also in the one-line [`VERSION`](VERSION) file. Entries from 2026-11-05 on start with a *Touches:* line (what the change affects) and an *If you already use the kit:* line.
 
+## 2026-12-09.1
+
+*Touches:* the coach data extension (new release 0.15.0) and `extension/INSTALL.md` (tool table, version and SHA-256). The kit's own files are unchanged apart from the version labels, so `claude/coaching-principles.md` and the check-in skill card stay as they are.
+*If you already use the kit (ask your coach "update me to kit 2026-12-09.1"; it should follow this step and ask before changing anything):*
+1. Install extension 0.15.0 from the [releases page](https://github.com/mhingerl/ai-coach-kit/releases/latest) the same way as before; your settings stay. Then quit the Claude app completely and reopen it.
+
+- Added: everything the official Intervals.icu connector (beta) computes that the extension did not: `coach_analyze` now does a **review** of a week, month or year against the period before (months also against the same month last year; weeks with plan vs actual), a **projection** of fitness, fatigue and form from your planned workouts with race-day form, an **FTP check** (setting indoor and outdoor against eFTP) and **fatigue markers** (submax fatigue tests, HR recovery, Z2 efficiency, decoupling).
+- Added: `coach_coaching_file` reads and saves your coaching rules as notes in the intervals.icu library folder "Coaching file". The official connector reads the same folder, so if you use both, the rules are shared.
+
 ## 2026-12-07.1
 
 *Touches:* the coach data extension (new release 0.14.0) and `extension/INSTALL.md` (settings list, tool table, version and SHA-256). The kit's own files are unchanged apart from the version labels, so `claude/coaching-principles.md` and the check-in skill card stay as they are.
