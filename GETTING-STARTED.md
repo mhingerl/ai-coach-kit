@@ -12,6 +12,8 @@ This guide takes you from nothing to your first coaching chat. Work through it i
 
 **Never paste passwords or API keys into a chat.** Keys go only into the extension's settings screen (step 4).
 
+**Where your data goes:** your training data, including health data such as sleep, HRV, resting heart rate and weight, is sent to Claude (Anthropic) so it can coach you, and is handled under Anthropic's terms and your Claude privacy settings. Only continue if you're OK with that.
+
 ---
 
 ## Why the desktop app and the extension matter

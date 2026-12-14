@@ -2,6 +2,13 @@
 
 The newest kit version is also in the one-line [`VERSION`](VERSION) file. Entries from 2026-11-05 on start with a *Touches:* line (what the change affects) and an *If you already use the kit:* line.
 
+## 2026-12-14.1
+
+*Touches:* a data note ("Where your data goes") in the README ("Good to know"), `GETTING-STARTED.md` and the setup prompt (the "For you" part, and Step 0: the coach now tells you this in its first message and stops the setup if you aren't OK with it). Sections 3, 4 and 5 of the setup prompt are unchanged, so `claude/coaching-principles.md` and the check-in skill card stay as they are; the extension is unchanged (no new release).
+*If you already use the kit:* nothing to change. The version footers in the saved check-in skill card are only labels.
+
+- Added: a plain note that your training data, including health data such as sleep, HRV, resting heart rate and weight, is sent to Claude (Anthropic) to coach you and is handled under Anthropic's terms and your Claude privacy settings.
+
 ## 2026-12-09.2
 
 *Touches:* the coach data extension (new release 0.16.0), `extension/INSTALL.md` (tool table rewritten to the current tools, version and SHA-256) and two lines of the check-in skill card (`kit/coach-kit-checkin-skill.md`: carbs updates are now a dry run first; the library tool is `coach_library`). `claude/coaching-principles.md` is unchanged.

@@ -80,6 +80,7 @@ If you use the kit's setup, the extension is the recommended way to give Claude 
 
 ## Good to know
 
+- **Where your data goes:** your training data, including health data such as sleep, HRV, resting heart rate and weight, is sent to Claude (Anthropic) so it can coach you, and is handled under Anthropic's terms and your Claude privacy settings. Only continue if you're OK with that.
 - Claude is not a doctor, physiotherapist or dietitian. For pain, injury or health questions it will say so and refer you on.
 - With your OK, Claude creates and edits planned workouts on your intervals.icu calendar. It shows you a preview and waits for your go-ahead before changing the calendar, and only deletes workouts if you allowed that.
 - Your plan and logs stay in your own Claude account, and so does the dashboard if you choose one (it is private unless you share it).
