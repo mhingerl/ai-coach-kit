@@ -80,11 +80,11 @@ If you use the kit's setup, the extension is the recommended way to give Claude 
 
 ## Good to know
 
-- **Where your data goes:** your training data, including health data such as sleep, HRV, resting heart rate and weight, is sent to Claude (Anthropic) so it can coach you, and is handled under Anthropic's terms and your Claude privacy settings. Only continue if you're OK with that.
+- **Where your data goes:** your training data, including health data such as sleep, HRV, resting heart rate and weight, is sent to Claude (Anthropic) so it can coach you, and is handled under Anthropic's terms and your Claude privacy settings. The coach data extension reads it on your computer from intervals.icu (and Garmin, Hevy or Withings if you connect them) and passes it to Claude, an external AI service; whether Anthropic may use your chats to improve its models is set in those privacy settings. Only continue if you're OK with that.
 - Claude is not a doctor, physiotherapist or dietitian. For pain, injury or health questions it will say so and refer you on.
 - With your OK, Claude creates and edits planned workouts on your intervals.icu calendar. It shows you a preview and waits for your go-ahead before changing the calendar, and only deletes workouts if you allowed that.
 - Your plan and logs stay in your own Claude account, and so does the dashboard if you choose one (it is private unless you share it).
-- The coach data extension is a community project in this repository, not made by Anthropic, Garmin or intervals.icu. It reads and writes only at intervals.icu and (with your key) Garmin, with its Write mode setting limiting what it can change.
+- The coach data extension is a community project in this repository, not made by Anthropic, Garmin or intervals.icu. It writes only at intervals.icu, with its Write mode setting limiting what it can change; it reads from intervals.icu, Open-Meteo for the weather, and Garmin, Hevy or Withings only if you set them up. Activities recorded on Garmin devices keep their Garmin label.
 
 ## Tell us what's missing
 

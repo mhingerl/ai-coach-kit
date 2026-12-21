@@ -24,7 +24,7 @@
 
 Never paste passwords or API keys into the chat. Claude will tell you where each one goes.
 
-**Where your data goes:** your training data, including health data such as sleep, HRV, resting heart rate and weight, is sent to Claude (Anthropic) so it can coach you, and is handled under Anthropic's terms and your Claude privacy settings. Only continue if you're OK with that.
+**Where your data goes:** your training data, including health data such as sleep, HRV, resting heart rate and weight, is sent to Claude (Anthropic) so it can coach you, and is handled under Anthropic's terms and your Claude privacy settings. The coach data extension reads it on your computer from intervals.icu (and Garmin, Hevy or Withings if you connect them) and passes it to Claude, an external AI service; whether Anthropic may use your chats to improve its models is set in those privacy settings. Only continue if you're OK with that.
 
 Everything below the line is for Claude.
 
