@@ -2,7 +2,7 @@
 
 A Claude Desktop extension that is the kit's connection to your training data: one compact digest instead of many separate calls, intervals.icu and Garmin merged, calendar changes with safety limits, and your kit data files kept up to date on your own computer. From kit 2026-11-12.3 it is required: it replaces the separate intervals.icu connector (icuvisor) and the Garmin extension. The old kit version keeps working with those, but receives no updates.
 
-**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.17.0 · **SHA-256:** `a589e970db09ba1539b42d5aa1874ca47cdfb219db1ac5f2b80c8fc735e5d3a6`
+**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.18.0 · **SHA-256:** `3b49507fcc1a61676fb624c80a41b313722ae80f1601f52256a474899c9f4c9c`
 
 It runs only in the Claude desktop app (Mac or Windows), not on the phone or the web. For phone and web chats the extension writes a small snapshot your coach saves into your Project (see below).
 
@@ -23,7 +23,7 @@ New to the kit? [`GETTING-STARTED.md`](../GETTING-STARTED.md) covers everything 
    - **Late-session cut-off** (optional): `HH:MM` or `off`. Left empty, it is 3 h before your usual sleep start (from your sleep data), else 20:00.
    - **Data folder** (optional): pick an empty folder on your computer. The extension keeps your kit's data CSV files there and writes only inside it.
    - **Hevy API key** (optional, Hevy Pro only): hevy.com → Settings → Developer. Adds strength sessions with sets and body weight.
-   - Leave the **WHOOP**, **Polar** and **Withings** fields empty unless you read [Other services](#other-services-whoop-polar-withings) first.
+   - Leave the **Polar** and **Withings** fields empty unless you read [Other services](#other-services-whoop-polar-withings) first.
 5. Save, and check that the extension is switched on.
 6. **Quit the Claude app completely and reopen it.** Closing the window isn't enough: on a Mac use Claude menu → Quit Claude (`⌘ Q`); on Windows right-click the Claude icon in the system tray → Quit. Then ask your coach: "check the coach data extension" (it runs `coach_status`).
 
@@ -33,7 +33,7 @@ Check the file first if you like: on a Mac, `shasum -a 256 ~/Downloads/coach-dat
 
 | Tool | What you get |
 |---|---|
-| `coach_checkin`, `coach_digest` | The daily check-in in one call (digest, pairing, Watch logs, weather for each planned day ahead); the digest alone |
+| `coach_checkin`, `coach_digest` | The daily check-in in one call (digest; Garmin-recorded activities keep their source and device label, pairing, Watch logs, weather for each planned day ahead); the digest alone |
 | `coach_thresholds`, `coach_activity` | FTP and other thresholds; one activity in detail |
 | `coach_events` | Calendar entries with their full text |
 | `coach_event_save`, `coach_event_delete` | Create or update workouts, notes, races, weekly targets, training phases, sick, injured and holiday entries, one at a time or several in one batch (dry run first, with the parsed workout steps); delete one future entry the coach created (Write mode `full`, the default) |
@@ -60,7 +60,7 @@ Your keys stay in the system keychain. The extension talks only to intervals.icu
 
 These sign in with OAuth through a developer app of your own, read only, and stay off unless you switch them on. Their API terms decide what is allowed:
 
-- **WHOOP is blocked.** WHOOP's API terms (4.2(c), from 6 Oct 2026) don't allow its data to be used with an AI application, so the extension never reads WHOOP. Leave the WHOOP fields empty. If you connected WHOOP with an older version, `coach_connect` with disconnect still deletes the stored tokens.
+- **WHOOP is blocked.** WHOOP's API terms (4.2(c), from 6 Oct 2026) don't allow its data to be used with an AI application, so the extension never reads WHOOP (from 0.18.0 the settings screen has no WHOOP fields). If you connected WHOOP with an older version, `coach_connect` with disconnect still deletes the stored tokens.
 - **Withings needs Withings+.** Withings' terms (6.4.1, from 13 Oct 2026) allow sharing your data with other services only with an active Withings+ subscription. Withings works only if you list `withings` in **Experimental services to switch on** *and* switch on **I have Withings+**. Switch that off again if your subscription ends. Withings also needs a public https redirect address of your own (it refuses localhost).
 - **Polar** is experimental: list `polar` in **Experimental services to switch on**, add the client ID and secret, then ask your coach to connect it (`coach_connect`).
 

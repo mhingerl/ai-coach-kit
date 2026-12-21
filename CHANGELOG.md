@@ -2,6 +2,16 @@
 
 The newest kit version is also in the one-line [`VERSION`](VERSION) file. Entries from 2026-11-05 on start with a *Touches:* line (what the change affects) and an *If you already use the kit:* line.
 
+## 2026-12-21.2
+
+*Touches:* the coach data extension (new release 0.18.0), `extension/INSTALL.md` (version, SHA-256, settings note) and the "Where your data goes" note in the README, `GETTING-STARTED.md` and the setup prompt ("For you" part). Sections 3, 4 and 5 of the setup prompt are unchanged, so `claude/coaching-principles.md` and the check-in skill card stay as they are.
+*If you already use the kit (ask your coach "update me to kit 2026-12-21.2"; it should follow this step and ask before changing anything):*
+1. Install extension 0.18.0 from the [releases page](https://github.com/mhingerl/ai-coach-kit/releases/latest) the same way as before; your settings stay. Quit the Claude app completely and reopen it.
+
+- Changed, for the intervals.icu API terms that apply from 31 Dec 2026: activities keep their source and device name, and the digest adds a line naming Garmin when Garmin data is in it (11.2). The data note now says plainly that the extension passes your data to Claude, an external AI service, and where you control whether it may be used to improve models (10.4).
+- Changed: the settings screen no longer has WHOOP fields (WHOOP has been blocked since 0.17.0). `coach_connect` stays available while old tokens of a blocked service are stored, so you can still delete them.
+- Checked: Garmin's Personal API terms (own data, personal and non-commercial use; fine for training advice), Hevy's terms from 30 Nov 2026 (connecting Claude is allowed) and Polar's (switching it on is the explicit permission they ask for). Polar stays opt-in.
+
 ## 2026-12-21.1
 
 *Touches:* the coach data extension (new release 0.17.0) and `extension/INSTALL.md` (version and SHA-256). The kit's own files are unchanged apart from the version labels, so `claude/coaching-principles.md` and the check-in skill card stay as they are.
