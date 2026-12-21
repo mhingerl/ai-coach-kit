@@ -2,6 +2,15 @@
 
 The newest kit version is also in the one-line [`VERSION`](VERSION) file. Entries from 2026-11-05 on start with a *Touches:* line (what the change affects) and an *If you already use the kit:* line.
 
+## 2026-12-21.1
+
+*Touches:* the coach data extension (new release 0.17.0) and `extension/INSTALL.md` (version and SHA-256). The kit's own files are unchanged apart from the version labels, so `claude/coaching-principles.md` and the check-in skill card stay as they are.
+*If you already use the kit (ask your coach "update me to kit 2026-12-21.1"; it should follow this step and ask before changing anything):*
+1. Install extension 0.17.0 from the [releases page](https://github.com/mhingerl/ai-coach-kit/releases/latest) the same way as before; your settings stay. Quit the Claude app completely and reopen it. Nothing else changes unless you had switched on WHOOP or Withings.
+
+- Changed: WHOOP can no longer be switched on. WHOOP's API terms (4.2(c), from 6 Oct 2026) don't allow its data to be used with an AI application, so the extension doesn't read WHOOP at all.
+- Changed: Withings needs the new setting "I have Withings+" on top of the opt-in. Withings' terms (6.4.1, from 13 Oct 2026) allow sharing your data with other services only with an active Withings+ subscription. `coach_status` says when a service is blocked or waits for this confirmation.
+
 ## 2026-12-14.1
 
 *Touches:* a data note ("Where your data goes") in the README ("Good to know"), `GETTING-STARTED.md` and the setup prompt (the "For you" part, and Step 0: the coach now tells you this in its first message and stops the setup if you aren't OK with it). Sections 3, 4 and 5 of the setup prompt are unchanged, so `claude/coaching-principles.md` and the check-in skill card stay as they are; the extension is unchanged (no new release).
