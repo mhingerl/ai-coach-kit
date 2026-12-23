@@ -2,6 +2,15 @@
 
 The newest kit version is also in the one-line [`VERSION`](VERSION) file. Entries from 2026-11-05 on start with a *Touches:* line (what the change affects) and an *If you already use the kit:* line.
 
+## 2026-12-23.1
+
+*Touches:* the coach data extension (new release 0.18.1) and `extension/INSTALL.md` (version, SHA-256 and the strength row of the tool table). The kit's own files are unchanged apart from the version labels, so `claude/coaching-principles.md` and the check-in skill card stay as they are.
+*If you already use the kit (ask your coach "update me to kit 2026-12-23.1"; it should follow this step and ask before changing anything):*
+1. Install extension 0.18.1 from the [releases page](https://github.com/mhingerl/ai-coach-kit/releases/latest) the same way as before; your settings stay. Quit the Claude app completely and reopen it.
+
+- Added: `coach_watch_log` reads loads in lb (converted to kg, the lb value is kept) and the extra sets you add on the watch with Strength Coach 1.4.0. Extra sets are listed apart and don't change the planned and done counts, the completion or the exercise totals.
+- Added: `coach_strength_save` accepts a load in lb as well as kg, and its rules check compares lb targets with your log in kg.
+
 ## 2026-12-21.2
 
 *Touches:* the coach data extension (new release 0.18.0), `extension/INSTALL.md` (version, SHA-256, settings note) and the "Where your data goes" note in the README, `GETTING-STARTED.md` and the setup prompt ("For you" part). Sections 3, 4 and 5 of the setup prompt are unchanged, so `claude/coaching-principles.md` and the check-in skill card stay as they are.

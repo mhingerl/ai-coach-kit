@@ -2,7 +2,7 @@
 
 A Claude Desktop extension that is the kit's connection to your training data: one compact digest instead of many separate calls, intervals.icu and Garmin merged, calendar changes with safety limits, and your kit data files kept up to date on your own computer. From kit 2026-11-12.3 it is required: it replaces the separate intervals.icu connector (icuvisor) and the Garmin extension. The old kit version keeps working with those, but receives no updates.
 
-**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.18.0 · **SHA-256:** `3b49507fcc1a61676fb624c80a41b313722ae80f1601f52256a474899c9f4c9c`
+**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.18.1 · **SHA-256:** `7fc1abc6bf0ef7bff25749f9af1a20a5843620c2b1151a66ad038c0d44f88ce2`
 
 It runs only in the Claude desktop app (Mac or Windows), not on the phone or the web. For phone and web chats the extension writes a small snapshot your coach saves into your Project (see below).
 
@@ -49,7 +49,7 @@ Check the file first if you like: on a Mac, `shasum -a 256 ~/Downloads/coach-dat
 | `coach_connect` | Sign in to Polar or Withings, or disconnect a service and delete its stored tokens (see [Other services](#other-services-whoop-polar-withings)) |
 | `coach_status`, `coach_selftest` | What is connected and whether the data looks right |
 | `coach_wellness_update`, `coach_weighins` | Write any wellness field of a day (overwrite protection, read-back); read Scale Linker weigh-ins |
-| `coach_strength_save`, `coach_watch_log` | Write a strength session in the Strength Coach watch app's format; compare the plan with the Watch log |
+| `coach_strength_save`, `coach_watch_log` | Write a strength session in the Strength Coach watch app's format; compare the plan with the Watch log. Loads in kg or lb; sets added on the watch are listed apart |
 | `coach_streams`, `coach_best_efforts`, `coach_power_curve` | Second-by-second data of an activity; best efforts; power curve with the date and session of each best |
 | `coach_season`, `coach_season_propose` | Season view; a deterministic season plan (phases, weekly load) |
 | `coach_api_read`, `coach_api_write` | Any other intervals.icu (and Garmin) endpoint, your own data only; writes as a dry run first |
