@@ -23,6 +23,12 @@ for p in parts:
         if line.startswith('*If you already use the kit') and line.count('*')%2: print('FAIL: changelog',h,'unclosed italic'); ok=False
 sys.exit(0 if ok else 1)
 PY
+# every extension tool the kit names must exist (extension/tools.txt comes from the extension's manifest)
+for t in $(grep -rhoE '\bcoach_[a-z_]+\b' kit/*.md extension/INSTALL.md | sort -u); do
+  grep -qx "$t" extension/tools.txt || bad "kit names $t, which the extension does not have"
+done
+# the check-in skill is read at every check-in: keep it small
+[ "$(wc -c < kit/coach-kit-checkin-skill.md)" -le 20000 ] || bad "check-in skill is over 20,000 characters"
 for f in kit/routecoach/tools/*.py; do python3 -I -m py_compile "$f" 2>/dev/null || bad "$f does not compile"; done
 rm -rf kit/routecoach/tools/__pycache__
 [ "$fail" = 0 ] && echo "kit checks passed ($ver)"

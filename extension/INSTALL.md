@@ -2,7 +2,7 @@
 
 A Claude Desktop extension that is the kit's connection to your training data: one compact digest instead of many separate calls, intervals.icu and Garmin merged, calendar changes with safety limits, and your kit data files kept up to date on your own computer. From kit 2026-11-12.3 it is required: it replaces the separate intervals.icu connector (icuvisor) and the Garmin extension. The old kit version keeps working with those, but receives no updates.
 
-**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.18.1 · **SHA-256:** `7fc1abc6bf0ef7bff25749f9af1a20a5843620c2b1151a66ad038c0d44f88ce2`
+**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.19.0 · **SHA-256:** `9701293ec48c8aa71583616f1588e7458dff0286a0fad9933fa98bca6eb12969`
 
 It runs only in the Claude desktop app (Mac or Windows), not on the phone or the web. For phone and web chats the extension writes a small snapshot your coach saves into your Project (see below).
 
@@ -50,11 +50,12 @@ Check the file first if you like: on a Mac, `shasum -a 256 ~/Downloads/coach-dat
 | `coach_status`, `coach_selftest` | What is connected and whether the data looks right |
 | `coach_wellness_update`, `coach_weighins` | Write any wellness field of a day (overwrite protection, read-back); read Scale Linker weigh-ins |
 | `coach_strength_save`, `coach_watch_log` | Write a strength session in the Strength Coach watch app's format; compare the plan with the Watch log. Loads in kg or lb; sets added on the watch are listed apart |
+| `coach_route_plan` | A RouteCoach plan from a GPX file: shows the climbs, builds the target segments and writes them into that day's ride (dry run first; Edge 530 only) |
 | `coach_streams`, `coach_best_efforts`, `coach_power_curve` | Second-by-second data of an activity; best efforts; power curve with the date and session of each best |
 | `coach_season`, `coach_season_propose` | Season view; a deterministic season plan (phases, weekly load) |
 | `coach_api_read`, `coach_api_write` | Any other intervals.icu (and Garmin) endpoint, your own data only; writes as a dry run first |
 
-Your keys stay in the system keychain. The extension talks only to intervals.icu, to Open-Meteo for the weather (only the location you entered is sent), and to Garmin, Hevy, Polar or Withings if you set them up. Every change is shown as a dry run first. Only calendar events and library items it created can be edited or deleted unless you ask for a specific one; activities are deleted only as duplicate copies, always keeping one.
+Your keys stay in the system keychain. The extension talks only to intervals.icu, to Open-Meteo for the weather (only the location you entered is sent), and to Garmin, Hevy, Polar or Withings if you set them up. Every change is shown as a dry run first. Only calendar events and library items it created can be edited or deleted unless you ask for a specific one; activities are deleted only as duplicate copies, always keeping one. The general write tool (`coach_api_write`) follows the same rules.
 
 ## Other services: WHOOP, Polar, Withings
 

@@ -2,6 +2,22 @@
 
 The newest kit version is also in the one-line [`VERSION`](VERSION) file. Entries from 2026-11-05 on start with a *Touches:* line (what the change affects) and an *If you already use the kit:* line.
 
+## 2026-12-23.2
+
+A leaner kit that uses the extension's newer tools, so check-ins cost much less.
+
+- **Check-in skill rewritten and about a third of its old size:** one `coach_checkin` call instead of digest, pairing, Watch log and weather searches; `coach_analyze` for reviews and threshold checks; `coach_log_append` for logs; the strength format is no longer repeated in the skill.
+- **Strength format rules shortened:** `coach_strength_save` enforces them. Strength Coach text updated (lb, extra sets, `--`; 1.5.0 keeps an unsent log on the watch).
+- **Dashboard removed** (template and all dashboard steps). It cost a lot of usage and the coaching never needed it.
+- **New rules** for illness, return after a break, pain or injury, and lighter weeks.
+- **Coach data extension 0.19.0:** `coach_route_plan` builds a RouteCoach plan from a GPX and writes it into the ride; `coach_api_write` can no longer delete activities or ranges and asks for `allow_foreign` on anything Claude didn't create; two Watch logs are no longer counted twice; `coach_status` shows the version.
+- **RouteCoach 1.0.8:** plans can be loaded up to 6 days ahead.
+- **Fixes:** `threshold_history.csv` named correctly, no more `include_full`, fuller watch lists.
+
+*Touches:* `kit/ai-coach-setup-prompt.md`, `kit/coach-kit-checkin-skill.md`, `kit/coach-kit-routecoach.md`, `kit/coach-kit-dashboard.html` (removed), `claude/coaching-principles.md`, the extension.
+
+*If you already use the kit:* install the extension 0.19.0, save the new check-in skill card, and regenerate `claude/coaching-principles.md`. If you have a dashboard: it is no longer maintained; it stays as it is, and the new check-in no longer refreshes it.
+
 ## 2026-12-23.1
 
 *Touches:* the coach data extension (new release 0.18.1) and `extension/INSTALL.md` (version, SHA-256 and the strength row of the tool table). The kit's own files are unchanged apart from the version labels, so `claude/coaching-principles.md` and the check-in skill card stay as they are.

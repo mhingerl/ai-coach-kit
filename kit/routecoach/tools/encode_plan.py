@@ -180,6 +180,12 @@ def png_preview(path, dec, w=900, h=420):
 def run(gpx, plan, tol=15.0, grid=4, elev_step=50):
     pts = rp1.read_gpx(gpx)
     data, info = rp1.build_plan(pts, plan, tol=tol, grid=grid, elev_step=elev_step)
+    # the watch can fetch about 5000 characters: coarsen only as far as needed
+    for t, e in ((20.0, 70), (30.0, 100), (45.0, 150), (60.0, 200)):
+        if len(rp1.to_block(data)) <= 5000:
+            break
+        if t > tol:
+            data, info = rp1.build_plan(pts, plan, tol=t, grid=grid, elev_step=max(e, elev_step))
     errs, warns = validate(plan, info["total_m"])
     return data, info, errs, warns
 
