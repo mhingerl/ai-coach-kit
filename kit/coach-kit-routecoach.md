@@ -1,6 +1,6 @@
 # RouteCoach: route-based targets for the Garmin Edge 530
 
-**Status:** new (version 1.0.6, submitted to the Connect IQ Store on 2026-11-15, review pending, so the public store may still show an older version or none); supported device: Edge 530 only. Tested in the simulator and, so far, on one athlete's real Edge 530 (the real device exposed two bugs, fixed in 1.0.5 and 1.0.6, see "Versions"). Version 1.0.8 (plans up to 6 days ahead) is not in the store yet. **Use 1.0.6 or later**: tell the athlete to update the app in the Connect IQ app before relying on it.
+**Status:** version 1.0.7 is in the Connect IQ Store (since 2026-11-17); 1.0.8 (plans up to 6 days ahead) is built but not in the store yet, so with 1.0.7 a plan only loads on the ride day. Supported device: Edge 530 only. Tell the athlete to update the app in the Connect IQ app before relying on it.
 
 **Purpose:** an optional extra for an athlete who has an Edge 530, rides outdoors with power or heart rate and would like route-based targets (for example "threshold intervals on the long climb"). Everything else in the kit works without it. This document tells the coach what RouteCoach is, how to set it up with the athlete, and how to write a plan for it. The three tools in `kit/routecoach/tools/` (Python 3.8+, standard library only) build the plan; `kit/routecoach/examples/` holds a small synthetic route and a matching plan to try them on.
 

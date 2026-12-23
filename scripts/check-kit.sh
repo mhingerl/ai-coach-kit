@@ -29,6 +29,7 @@ for t in $(grep -rhoE '\bcoach_[a-z_]+\b' kit/*.md extension/INSTALL.md | sort -
 done
 # the check-in skill is read at every check-in: keep it small
 [ "$(wc -c < kit/coach-kit-checkin-skill.md)" -le 20000 ] || bad "check-in skill is over 20,000 characters"
+python3 scripts/check-apps.py || bad "kit does not match the app or extension repos"
 for f in kit/routecoach/tools/*.py; do python3 -I -m py_compile "$f" 2>/dev/null || bad "$f does not compile"; done
 rm -rf kit/routecoach/tools/__pycache__
 [ "$fail" = 0 ] && echo "kit checks passed ($ver)"
