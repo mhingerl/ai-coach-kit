@@ -2,6 +2,14 @@
 
 The newest kit version is also in the one-line [`VERSION`](VERSION) file. Entries from 2026-11-05 on start with a *Touches:* line (what the change affects) and an *If you already use the kit:* line.
 
+## 2026-12-27.1
+
+*Touches:* the coach data extension (new release 0.20.0) and `extension/INSTALL.md` (version, SHA-256 and the tool table). The kit's own files are unchanged apart from the version labels, so `claude/coaching-principles.md` and the check-in skill card stay as they are.
+*If you already use the kit (ask your coach "update me to kit 2026-12-27.1"; it should follow this step and ask before changing anything):*
+1. Install extension 0.20.0 from the [releases page](https://github.com/mhingerl/ai-coach-kit/releases/latest) the same way as before; your settings stay. Quit the Claude app completely and reopen it.
+
+- Added: `edit_description` on `coach_activity_update` and `coach_event_save` corrects exact passages of a description, Watch log lines included, with a dry run first. Each passage must match exactly once; all other writes still keep the Watch log.
+
 ## 2026-12-23.2
 
 A leaner kit that uses the extension's newer tools, so check-ins cost much less.

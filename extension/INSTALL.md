@@ -2,7 +2,7 @@
 
 A Claude Desktop extension that is the kit's connection to your training data: one compact digest instead of many separate calls, intervals.icu and Garmin merged, calendar changes with safety limits, and your kit data files kept up to date on your own computer. From kit 2026-11-12.3 it is required: it replaces the separate intervals.icu connector (icuvisor) and the Garmin extension. The old kit version keeps working with those, but receives no updates.
 
-**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.19.0 · **SHA-256:** `9701293ec48c8aa71583616f1588e7458dff0286a0fad9933fa98bca6eb12969`
+**File:** [`coach-data.mcpb`](https://github.com/mhingerl/ai-coach-kit/releases/latest/download/coach-data.mcpb) (the latest GitHub release) · **Version:** 0.20.0 · **SHA-256:** `c870579ae699b1c92e8aa300a0615cd581290ec6c6192af6263437f3e1d733c3`
 
 It runs only in the Claude desktop app (Mac or Windows), not on the phone or the web. For phone and web chats the extension writes a small snapshot your coach saves into your Project (see below).
 
@@ -37,7 +37,7 @@ Check the file first if you like: on a Mac, `shasum -a 256 ~/Downloads/coach-dat
 | `coach_thresholds`, `coach_activity` | FTP and other thresholds; one activity in detail |
 | `coach_events` | Calendar entries with their full text |
 | `coach_event_save`, `coach_event_delete` | Create or update workouts, notes, races, weekly targets, training phases, sick, injured and holiday entries, one at a time or several in one batch (dry run first, with the parsed workout steps); delete one future entry the coach created (Write mode `full`, the default) |
-| `coach_link`, `coach_activity_update`, `coach_activity_add` | Pair an activity with its planned event; change a completed activity (carbs, notes, feel, RPE, name, tags, type, gear, strength sets; dry run first); add a comment, log a manual session, or mark a planned workout done |
+| `coach_link`, `coach_activity_update`, `coach_activity_add` | Pair an activity with its planned event; change a completed activity (carbs, notes added or corrected, feel, RPE, name, tags, type, gear, strength sets; dry run first); add a comment, log a manual session, or mark a planned workout done |
 | `coach_activities_bulk` | Assign a bike or shoes to several activities; remove duplicate recordings, always keeping one (Write mode `full`, dry run first) |
 | `coach_thresholds_update`, `coach_settings` | Update FTP or threshold values; read sports, zones, gear, load settings and custom items; change zones or how much an activity type counts toward fitness and fatigue (Write mode `full`, dry run first) |
 | `coach_library` | The intervals.icu workout library: list, preview workout text, save or move a workout, rename a folder, delete one item (never a folder), create a multi-week plan, apply a plan from a Monday |

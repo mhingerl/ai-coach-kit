@@ -113,4 +113,4 @@ Only when <ATHLETE> brings a GPX or names a saved route: ask once whether to pla
 
 ---
 
-Kit version: 2026-12-23.2.
+Kit version: 2026-12-27.1.
